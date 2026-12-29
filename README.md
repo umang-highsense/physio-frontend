@@ -18,3 +18,7 @@ The booking form opens WhatsApp with the patient's message filled in. Nothing is
 Stock photos are in `photos/` and are listed in `lib/photos.ts`. To use a real clinic photo, replace a file and keep its name.
 Most are by Nenad Stojkovic (Shixart1985) under CC BY 2.0, which requires the credit shown in the footer. Remove a credit only when its photo is gone.
 If you replace `leg-raise.jpg` or `floor-stretch.jpg`, also update the angle lines drawn over them (`<Measure>`), which are placed for those exact photos.
+
+## Health check
+Set `HEALTH_CHECK_URL` in `.env.local` (or in your host's environment settings) and restart. The server calls it at startup and then every minute; failures appear in the server log as `[health] failed`.
+It needs a server that stays running (`npm start` on a VPS, Render, Railway and so on). On serverless hosts such as Vercel, use the host's cron jobs instead.
