@@ -12,17 +12,17 @@ const parts: { id: Region; tab: string; title: string; text: string; slider: str
     slider: "Look down at your phone", ends: ["Head up", "Head down"],
     // Hansraj 2014, load on the neck at 0, 15, 30, 45 and 60 degrees.
     say: (b) => { const kg = [5, 12, 18, 22, 27], p = b * 4, i = Math.min(3, Math.floor(p)); return `At ${Math.round(b * 60)}° your neck works against about ${Math.round(kg[i] + (kg[i + 1] - kg[i]) * (p - i))} kg.`; },
-    href: "/physiotherapy#neck" },
+    href: "/services#back-neck" },
   { id: "mid", tab: "Upper back", title: "The upper back is built to turn",
     text: "Twelve bones, each joined to a pair of ribs. Long hours of sitting stiffen this part, and the neck and shoulders then do its work.",
     slider: "Slump in your chair", ends: ["Sitting tall", "Slumped"],
     say: (b) => b < 0.15 ? "Sitting tall, the load is shared along the whole back." : b < 0.6 ? "The upper back rounds and the head drifts forward." : "The back muscles are now stretched and working without a rest.",
-    href: "/physiotherapy#shoulder" },
+    href: "/services#posture" },
   { id: "low", tab: "Lower back", title: "The lower back takes the most weight",
     text: "Five large bones with thick discs between them. Nerves to your legs leave from here, which is why a back problem can hurt down the leg.",
     slider: "Bend from the back", ends: ["Upright", "Bent over"],
     say: (b) => b < 0.15 ? "Upright, the discs are loaded evenly." : b < 0.6 ? "The front of each disc is squeezed as the back rounds." : "Heavy lifting like this strains the back. Bending at the hips and knees spreads the load.",
-    href: "/physiotherapy#back" },
+    href: "/services#back-neck" },
 ];
 
 export function Spine3D() {
@@ -72,7 +72,7 @@ export function Spine3D() {
             <input id="bend" type="range" min={0} max={1} step={0.01} value={bend} aria-valuetext={part.say(bend)} onChange={(e) => setBend(+e.target.value)} />
             <div className="ends" aria-hidden="true"><span>{part.ends[0]}</span><span>{part.ends[1]}</span></div>
             <p className="say">{part.say(bend)}</p>
-            <Link className="btn" href={part.href}>See the exercise for this</Link>
+            <Link className="btn" href={part.href}>See how we treat this</Link>
             {region === "neck" && <p className="fine">Load estimates from a computer model of the neck (Hansraj, Surgical Technology International, 2014).</p>}
           </motion.div>
         </AnimatePresence>

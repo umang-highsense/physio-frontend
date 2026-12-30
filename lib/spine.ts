@@ -22,14 +22,14 @@ export async function createSpine(host: HTMLElement, calm: boolean, onPick: (r: 
 
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(30, 1, 0.1, 60);
-  scene.add(new T.HemisphereLight(0xffffff, 0x9fc4c9, 1.9));
+  scene.add(new T.HemisphereLight(0xffffff, 0x9fcfc4, 1.9));
   const key = new T.DirectionalLight(0xfff3e0, 2.6); key.position.set(4, 6, 6);
-  const rim = new T.DirectionalLight(0x6fd3e2, 1.8); rim.position.set(-5, 2, -5);
+  const rim = new T.DirectionalLight(0x8fe6d2, 1.8); rim.position.set(-5, 2, -5);
   scene.add(key, rim);
   const root = new T.Group();
   scene.add(root);
 
-  const boneColor = new T.Color("#f6ecd9"), hotBone = new T.Color("#ffc9b8"), discColor = new T.Color("#4aa9b8"), hotDisc = new T.Color("#e2384b");
+  const boneColor = new T.Color("#f6ecd9"), hotBone = new T.Color("#ffc9b8"), discColor = new T.Color("#3fae97"), hotDisc = new T.Color("#e2384b");
   const bone = () => new T.MeshStandardMaterial({ color: boneColor, roughness: 0.5 });
   const nerveMat = new T.MeshStandardMaterial({ color: "#ffc61a", emissive: "#ffb000", emissiveIntensity: 0.35, roughness: 0.4 });
 
@@ -75,7 +75,7 @@ export async function createSpine(host: HTMLElement, calm: boolean, onPick: (r: 
   const base = new T.Mesh(new T.ConeGeometry(0.44, 0.95, 32), bone());
   base.scale.z = 0.5; root.add(base); base.rotation.x = Math.PI - 0.5;
   const head = new T.Group();
-  const skin = new T.MeshStandardMaterial({ color: "#0b6e80", transparent: true, opacity: 0.3, roughness: 0.3, depthWrite: false });
+  const skin = new T.MeshStandardMaterial({ color: "#14797b", transparent: true, opacity: 0.3, roughness: 0.3, depthWrite: false });
   // One sphere pushed into a head shape: narrow jaw, flat lower back, chin, nose and brow.
   const face = new T.SphereGeometry(1, 72, 56), v = face.attributes.position;
   const bump = (y: number, at: number, width: number) => Math.exp(-(((y - at) / width) ** 2));
